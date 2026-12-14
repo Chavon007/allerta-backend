@@ -27,7 +27,16 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Modules\\Emergency\\": "Modules/Emergency/app/",
+            "Modules\\Emergency\\Database\\Factories\\": "Modules/Emergency/database/factories/",
+            "Modules\\Emergency\\Database\\Seeders\\": "Modules/Emergency/database/seeders/",
+            "Modules\\Notification\\": "Modules/Notification/app/",
+            "Modules\\Notification\\Database\\Factories\\": "Modules/Notification/database/factories/",
+            "Modules\\Notification\\Database\\Seeders\\": "Modules/Notification/database/seeders/",
+            "Modules\\User\\": "Modules/User/app/",
+            "Modules\\User\\Database\\Factories\\": "Modules/User/database/factories/",
+            "Modules\\User\\Database\\Seeders\\": "Modules/User/database/seeders/"
         }
     },
     "autoload-dev": {
