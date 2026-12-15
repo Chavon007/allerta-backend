@@ -82,7 +82,7 @@ class EmergencyLocationService
     {
         $emergency = $this->findById($emergencyId);
 
-        abort_if($emergency->user_id !== $userId, 403, "Not allowed");
+        abort_if((int) $emergency->user_id !== $userId, 403, "Not allowed");
 
         return $this->emergencyRepository->getHistory($emergencyId);
     }
@@ -142,7 +142,7 @@ class EmergencyLocationService
     {
         $emergency = $this->findById($emergencyId);
 
-        $isOwner = $emergency->user_id === $userId;
+        $isOwner = (int) $emergency->user_id === $userId;
         $isRecipient = $this->emergencyRepository->findRecipient($emergencyId, $userId) !== null;
 
         abort_if(!$isOwner && !$isRecipient, 403, "Not allowed");
@@ -158,7 +158,7 @@ class EmergencyLocationService
     {
         $emergency = $this->findById($emergencyId);
 
-        abort_if($emergency->user_id !== $userId, 403, "Not allowed");
+        abort_if((int) $emergency->user_id !== $userId, 403, "Not allowed");
         abort_if($emergency->status !== "active", 422, "This emergency has ended");
 
         return $emergency;
