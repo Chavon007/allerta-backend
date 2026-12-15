@@ -25,6 +25,7 @@ class Emergency extends Model
     protected function casts(): array
     {
         return [
+            "user_id" => "integer",
             "latest_latitude" => "float",
             "latest_longitude" => "float",
             "started_at" => "datetime",
